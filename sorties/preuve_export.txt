@@ -1,0 +1,3 @@
+Export : /mnt/c/Users/dania/OneDrive/Documents/MSI/labo-securite-bdd/P4_projet_RGPD/sorties/boutique_recette_2026-11-27.sql
+  vrais emails/téléphones retrouvés dans l'export : 0
+  motifs carte / IBAN complets retrouvés           : 0

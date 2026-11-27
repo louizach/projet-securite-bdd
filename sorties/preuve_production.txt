@@ -1,0 +1,73 @@
+             set_config              
+-------------------------------------
+ [CLE-MASQUEE]
+(1 row)
+
+                  set_config                   
+-----------------------------------------------
+ [CLE-MASQUEE]
+(1 row)
+
+=== ETAPE 0 : colonnes sensibles AVANT ===
+  table_name  |  column_name   | data_type 
+--------------+----------------+-----------
+ clients      | date_naissance | date
+ clients      | email          | text
+ clients      | iban           | text
+ clients      | nom            | text
+ clients      | prenom         | text
+ clients      | telephone      | text
+ paiements    | cvv            | text
+ paiements    | pan            | text
+ utilisateurs | mdp            | text
+(9 rows)
+
+CREATE EXTENSION
+=== ETAPE 2 : IBAN ===
+NOTICE:  IBAN : 200 valeurs chiffrées et vérifiées, colonne claire supprimée
+DO
+CREATE INDEX
+=== ETAPE 3 : PAN et CVV ===
+NOTICE:  PAN : 600 valeurs chiffrées, PAN clair et CVV supprimés
+DO
+=== ETAPE 4 : mots de passe ===
+ALTER TABLE
+UPDATE 6
+=== ETAPE 5 : VACUUM FULL ===
+VACUUM
+VACUUM
+VACUUM
+=== PREUVE 1 : plus aucune colonne iban / pan / cvv (attendu : 0 ligne) ===
+ table_name | column_name 
+------------+-------------
+(0 rows)
+
+=== PREUVE 2 : paiements, affichage masqué + valeur chiffrée ===
+ id |   titulaire    |  pan_affichage   |   pan_chiffre   
+----+----------------+------------------+-----------------
+  1 | Emma Vincent   | 497000******8951 | c30d04090302...
+  2 | Louis David    | 497000******7902 | c30d04090302...
+  3 | Chloé Lefebvre | 497000******6853 | c30d04090302...
+(3 rows)
+
+=== PREUVE 3 : clients, IBAN masqué + chiffré ===
+ id |   nom   |   iban_affichage    |  iban_chiffre   |    iban_hmac    
+----+---------+---------------------+-----------------+-----------------
+  1 | Bernard | FR76 **** **** 0031 | c30d04090302... | b84897497951...
+  2 | Dubois  | FR76 **** **** 0062 | c30d04090302... | 4efbadde5e95...
+  3 | Thomas  | FR76 **** **** 0093 | c30d04090302... | 561e0d843bf9...
+(3 rows)
+
+=== PREUVE 4 : mots de passe en bcrypt (attendu : début "$2a$12$") ===
+   login   |      mdp      | mdp_algo 
+-----------+---------------+----------
+ admin     | $2a$12$Tgn... | bf(md5)
+ j.dupont  | $2a$12$FQS... | bf(md5)
+ m.bernard | $2a$12$UMh... | bf(md5)
+ s.leroy   | $2a$12$34E... | bf(md5)
+ k.amrani  | $2a$12$6XX... | bf(md5)
+ l.moreau  | $2a$12$ZWg... | bf(md5)
+(6 rows)
+
+=== PREUVE 5 : mauvaise clé = refus (attendu : ERREUR "Wrong key or corrupt data") ===
+ERROR:  Wrong key or corrupt data

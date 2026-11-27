@@ -1,0 +1,7 @@
+Preuve de non-réidentification - 2026-11-27 10:49:08
+  valeurs 'email' identiques à la production : 0
+  valeurs 'tel' identiques à la production : 0
+  valeurs 'nomprenom' identiques à la production : 0
+  valeurs 'login' identiques à la production : 0
+  valeurs 'iban' identiques à la production : 0
+  nombre de clients : production=200  recette=200  (volume réaliste conservé)

@@ -1,0 +1,52 @@
+DO
+NOTICE:  C1 OK : aucune colonne iban / pan / cvv
+NOTICE:  C2 OK : aucune valeur chiffrée en recette
+DO
+NOTICE:  C3 table commandes : 0 ligne(s) suspecte(s)
+NOTICE:  C3 table produits : 0 ligne(s) suspecte(s)
+NOTICE:  C3 table clients : 0 ligne(s) suspecte(s)
+NOTICE:  C3 table utilisateurs : 0 ligne(s) suspecte(s)
+NOTICE:  C3 table paiements : 0 ligne(s) suspecte(s)
+DO
+NOTICE:  C3 OK : aucun motif PAN / IBAN dans les données
+DO
+--- C5 : échantillon des valeurs les plus fréquentes vues par le moteur (pg_stats) ---
+NOTICE:  C4 OK : tous les mots de passe sont en bcrypt
+  tablename   |  attname  |                                valeurs_frequentes                                
+--------------+-----------+----------------------------------------------------------------------------------
+ clients      | email     | 
+ clients      | nom       | {Andre,Blanc,Boyer,Chevalier,Durand,Faure,Fournier,Francois,Garcia,Garnier,Girar
+ clients      | prenom    | {Adam,Alice,Anna,Axel,Ethan,Eva,Hugo,Jade,Jules,Lea,Liam,Lina,Louis,Mila,Nina,No
+ clients      | telephone | 
+ utilisateurs | login     | 
+(5 rows)
+
+--- C6 : échantillon de la base de recette ---
+ id |    nom    | prenom |            email            | telephone  |   iban_affichage    
+----+-----------+--------+-----------------------------+------------+---------------------
+  1 | Blanc     | Adam   | adam.blanc1@example.org     | 0600020264 | FR76 **** **** 0001
+  2 | Simon     | Anna   | anna.simon2@example.org     | 0600028183 | FR76 **** **** 0002
+  3 | Boyer     | Hugo   | hugo.boyer3@example.org     | 0600036102 | FR76 **** **** 0003
+  4 | Michel    | Mila   | mila.michel4@example.org    | 0600044021 | FR76 **** **** 0004
+  5 | Chevalier | Theo   | theo.chevalier5@example.org | 0600051940 | FR76 **** **** 0005
+(5 rows)
+
+ id |   titulaire    |  pan_affichage   
+----+----------------+------------------
+  1 | Noah Garcia    | 400000******0001
+  2 | Zoe Simon      | 400000******0002
+  3 | Ethan Fournier | 400000******0003
+  4 | Lea Michel     | 400000******0004
+  5 | Liam Moreau    | 400000******0005
+(5 rows)
+
+ id | login  |      mdp      | mdp_algo 
+----+--------+---------------+----------
+  1 | user_1 | $2a$10$Ueh... | bf
+  2 | user_2 | $2a$10$Y87... | bf
+  3 | user_3 | $2a$10$rFI... | bf
+  4 | user_4 | $2a$10$EBK... | bf
+  5 | user_5 | $2a$10$wTn... | bf
+  6 | user_6 | $2a$10$pNl... | bf
+(6 rows)
+
