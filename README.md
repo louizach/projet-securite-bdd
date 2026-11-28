@@ -14,7 +14,6 @@ Projet du module *Sécurité des bases de données* (Master MSI). Il protège le
 | `03_masquage_recette.sql` | Variante avec PostgreSQL Anonymizer (l'application du masquage a été refusée dans notre environnement, voir le rapport §5.4) |
 | `04_controles_recette.sql` | Contrôles C1 à C6 sur la recette ; une erreur est levée en cas d'échec |
 | `05_registre_traitements.md` | Extrait du registre des traitements (RGPD art. 30) |
-| `06_JUSTIFICATION_FUSION.md` | Comparaison de deux jeux de scripts et justification des choix |
 | `sorties/` | Preuves produites par les scripts (contrôles, empreintes, export de la recette) |
 
 ## Prérequis
